@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --base: #24394b;
+  --panel: #36536a;
+  --text: #f3f6fa;
+  --muted: #bdc9d5;
+  --accent: #b5eddc;
+  --border: rgb(243 246 250 / 18%);
+  --radius: 18px;
+  background: var(--base);
+  color: var(--text);
+  font: 1rem/1.7 "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(100% - 2rem, 48rem); margin-inline: auto; }
+
+header { border-bottom: 1px solid var(--border); }
+
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1.25rem;
+  padding-block: .75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand img { width: 3.5rem; height: auto; }
+
+nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+nav a {
+  padding: .5rem .75rem;
+  border-radius: .55rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background: rgb(181 237 220 / 10%);
+  color: var(--accent);
+}
+
+main { padding-block: clamp(1.25rem, 5vw, 3rem); }
+
+article {
+  padding: clamp(1.15rem, 5vw, 2.75rem);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+h1, h2 { line-height: 1.25; letter-spacing: -.025em; }
+h1 { margin: 0 0 .6rem; font-size: clamp(1.85rem, 6vw, 2.65rem); }
+h2 { margin: 1.65rem 0 .4rem; font-size: 1.25rem; }
+p { margin: 0 0 1rem; }
+article > p:first-of-type { color: var(--muted); }
+article > p:last-child { margin-bottom: 0; }
+a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
